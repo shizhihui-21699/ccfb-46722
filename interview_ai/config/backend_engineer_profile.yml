@@ -1,0 +1,124 @@
+# 面试能力模型配置（示例岗位：后端开发工程师）
+# 评分维度使用全局 default_dimensions，能力项可覆盖；weights 之和应为 1.0
+id: backend_engineer
+name: 后端开发工程师
+settings:
+  max_turns: 12
+  max_questions_per_competency: 3
+  sufficiency: &default_sufficiency
+    # 证据充分性规则：至少 2 条证据，且必须覆盖 action(个人行动) 与 result(结果)
+    min_evidence: 2
+    required_stars: [action, result]
+  bands:
+    - {min: 4.0, label: 强烈推荐}
+    - {min: 3.5, label: 推荐}
+    - {min: 2.5, label: 谨慎评估}
+    - {min: 0.0, label: 暂不推荐}
+  opening_script: |
+    你好，我是今天的结构化面试官。面试会围绕岗位的 5 个能力项逐项展开，
+    每个能力项我会请你结合真实经历回答，必要时追问细节。全程大约 10 轮问答，
+    请尽量用"背景-任务-行动-结果"的方式讲具体事例。我们开始第一个问题。
+
+# 5 个评分维度（BARS 行为锚定等级评价法，每维度 0-2 分）
+default_dimensions: &default_dimensions
+  - id: specificity
+    name: STAR完整度与事例具体度
+    weight: 0.25
+    anchors:
+      0: 没有具体事例，只有自我评价、口号或无法核实的概括
+      1: 有事例但背景/任务/行动/结果有明显缺失，关键细节模糊
+      2: 至少一个完整 STAR 事例，背景、个人行动、结果均具体可核查
+  - id: personal_contribution
+    name: 个人贡献与行为深度
+    weight: 0.25
+    anchors:
+      0: 只讲"我们/团队"，完全无法区分个人作用
+      1: 提到个人动作但停留在表面，缺少决策依据与取舍
+      2: 清晰说明个人决策、关键动作以及为什么这样做
+  - id: competency_relevance
+    name: 与目标能力项的相关性
+    weight: 0.20
+    anchors:
+      0: 事例与该能力项无关
+      1: 部分相关，需要面试官推断才能建立关联
+      2: 事例直接体现该能力项的典型行为指标
+  - id: result_quality
+    name: 结果质量与可量化程度
+    weight: 0.15
+    anchors:
+      0: 没有结果，或结果无法证实
+      1: 有定性结果，缺少数据、后续影响或个人贡献占比
+      2: 有量化结果/业务影响，并能说明个人贡献与结果之间的因果
+  - id: logic_consistency
+    name: 逻辑一致性与多事例互证
+    weight: 0.15
+    anchors:
+      0: 表述前后矛盾或无法自圆其说
+      1: 单个事例自洽，但缺少第二个事例交叉验证
+      2: 多个事例一致互证，时间线与因果关系清晰
+
+competencies:
+  - id: problem_solving
+    name: 问题分析与解决
+    weight: 0.25
+    definition: 面对复杂故障或模糊问题时，能否定位根因、给出方案并推动落地，包含优先级判断与风险控制。
+    sufficiency: *default_sufficiency
+    probe_questions:
+      context: 请讲一个你最近处理过的线上复杂故障或难题，当时的背景是什么？
+      responsibility: 在这个问题里，你个人负责的部分是什么？要达成什么目标？
+      behavior_detail: 你具体是怎么一步步定位和处理的？中间做过哪些关键判断？
+      outcome_data: 最终结果如何？有没有量化指标（恢复时长、影响面、收益）？
+      second_example: 能不能再举一个不同类型的问题，说明你这套解决思路是可复用的？
+      depth_probe: 如果重来一次，你会在哪个环节做得不一样？
+
+  - id: technical_depth
+    name: 技术深度
+    weight: 0.25
+    definition: 对核心技术栈的原理掌握程度，以及能否用原理指导实际工程决策，而非只停留在会用。
+    sufficiency: *default_sufficiency
+    probe_questions:
+      context: 讲一个你用技术原理解决实际工程问题的场景，当时遇到了什么现象？
+      responsibility: 这个技术方案中你负责设计或决策的是哪部分？
+      behavior_detail: 请讲讲背后的原理，以及你为什么选这个方案而不是备选方案？
+      outcome_data: 方案上线后的性能、稳定性或成本数据有什么变化？
+      second_example: 再举一个体现你技术深度的例子，可以是源码分析或压测验证。
+      depth_probe: 这个技术的适用边界是什么？什么情况下你不会用它？
+
+  - id: collaboration
+    name: 团队协作与跨团队推动
+    weight: 0.20
+    definition: 在意见不一致或资源受限的情况下，能否对齐目标、推动多方达成共识并拿到结果。
+    sufficiency: *default_sufficiency
+    probe_questions:
+      context: 讲一次你需要跨团队（或与意见不同的同事）协作才能完成的事，背景是什么？
+      responsibility: 你在其中扮演什么角色？承担哪些协调责任？
+      behavior_detail: 分歧具体出现在哪里？你分别做了什么来推动对齐？
+      outcome_data: 最后各方的反馈和落地结果是什么？有没有可衡量的协作成效？
+      second_example: 再讲一次协作风格不同的例子，你怎么调整自己的方式？
+      depth_probe: 如果对方始终不配合，你的底线方案是什么？
+
+  - id: learning_agility
+    name: 学习能力与知识迁移
+    weight: 0.15
+    definition: 面对新技术或陌生领域时的学习路径、落地速度，以及能否把新知识转化为团队资产。
+    sufficiency: *default_sufficiency
+    probe_questions:
+      context: 讲一个你短期内必须掌握陌生技术/领域的经历，起点是什么水平？
+      responsibility: 你给自己定的学习目标和时间线是怎样的？
+      behavior_detail: 你的学习方法是什么？如何验证自己真的学会了？
+      outcome_data: 学习成果如何落地？产生了什么业务价值或团队沉淀？
+      second_example: 再举一次跨领域知识迁移的例子。
+      depth_probe: 学习过程中走过什么弯路？后来怎么调整的？
+
+  - id: communication
+    name: 沟通表达
+    weight: 0.15
+    definition: 能否结构化、有重点地传递信息，并在冲突场景下做到对事不对人、促成理解。
+    sufficiency: *default_sufficiency
+    probe_questions:
+      context: 讲一次你需要把复杂技术问题讲给非技术方（业务/管理层）听的场景。
+      responsibility: 你当时要达成的沟通目标是什么？听众的关注点是什么？
+      behavior_detail: 你是怎么组织表达内容的？对方提出质疑时你怎么回应？
+      outcome_data: 沟通后对方的决策或行动发生了什么变化？
+      second_example: 再举一个冲突沟通的例子，你具体说了什么、做了什么？
+      depth_probe: 现在回看，那次沟通有没有信息传递失真的地方？

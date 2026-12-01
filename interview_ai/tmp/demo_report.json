@@ -1,0 +1,273 @@
+{
+  "session_id": "int_0d74e1e908abc48c",
+  "profile_id": "backend_engineer",
+  "turns_used": 6,
+  "max_turns": 12,
+  "overall_score": 4.6,
+  "recommendation": "强烈推荐",
+  "evidence_warnings": [
+
+  ],
+  "competencies": [
+    {
+      "competency_id": "problem_solving",
+      "name": "问题分析与解决",
+      "weight": 0.25,
+      "status": "covered",
+      "score": 5.0,
+      "evidence_count": 3,
+      "capped_by_evidence": false,
+      "dimension_scores": {
+        "specificity": 2,
+        "personal_contribution": 2,
+        "competency_relevance": 2,
+        "result_quality": 2,
+        "logic_consistency": 2
+      },
+      "dimensions_detail": [
+        {
+          "id": "specificity",
+          "name": "STAR完整度与事例具体度",
+          "weight": 0.25,
+          "score": 2
+        },
+        {
+          "id": "personal_contribution",
+          "name": "个人贡献与行为深度",
+          "weight": 0.25,
+          "score": 2
+        },
+        {
+          "id": "competency_relevance",
+          "name": "与目标能力项的相关性",
+          "weight": 0.2,
+          "score": 2
+        },
+        {
+          "id": "result_quality",
+          "name": "结果质量与可量化程度",
+          "weight": 0.15,
+          "score": 2
+        },
+        {
+          "id": "logic_consistency",
+          "name": "逻辑一致性与多事例互证",
+          "weight": 0.15,
+          "score": 2
+        }
+      ],
+      "strengths": "完整STAR事例，根因定位与止血/根治分层清晰，结果有量化数据",
+      "concerns": "单一事例，缺少第二个同类型问题交叉验证",
+      "rationale": "三条证据分别覆盖背景任务、行动与量化结果，各维度均有事实支撑",
+      "heuristic": false
+    },
+    {
+      "competency_id": "technical_depth",
+      "name": "技术深度",
+      "weight": 0.25,
+      "status": "covered",
+      "score": 4.63,
+      "evidence_count": 3,
+      "capped_by_evidence": false,
+      "dimension_scores": {
+        "specificity": 2,
+        "personal_contribution": 2,
+        "competency_relevance": 2,
+        "result_quality": 2,
+        "logic_consistency": 1
+      },
+      "dimensions_detail": [
+        {
+          "id": "specificity",
+          "name": "STAR完整度与事例具体度",
+          "weight": 0.25,
+          "score": 2
+        },
+        {
+          "id": "personal_contribution",
+          "name": "个人贡献与行为深度",
+          "weight": 0.25,
+          "score": 2
+        },
+        {
+          "id": "competency_relevance",
+          "name": "与目标能力项的相关性",
+          "weight": 0.2,
+          "score": 2
+        },
+        {
+          "id": "result_quality",
+          "name": "结果质量与可量化程度",
+          "weight": 0.15,
+          "score": 2
+        },
+        {
+          "id": "logic_consistency",
+          "name": "逻辑一致性与多事例互证",
+          "weight": 0.15,
+          "score": 1
+        }
+      ],
+      "strengths": "能基于Redis单线程/Lua原子性原理做方案选型并解释放弃分布式锁的理由",
+      "concerns": "仅一个技术领域事例，原理掌握的广度待验证",
+      "rationale": "原理-决策-数据链路完整，逻辑一致性因缺少第二事例给1分",
+      "heuristic": false
+    },
+    {
+      "competency_id": "collaboration",
+      "name": "团队协作与跨团队推动",
+      "weight": 0.2,
+      "status": "covered",
+      "score": 4.25,
+      "evidence_count": 4,
+      "capped_by_evidence": false,
+      "dimension_scores": {
+        "specificity": 2,
+        "personal_contribution": 2,
+        "competency_relevance": 2,
+        "result_quality": 1,
+        "logic_consistency": 1
+      },
+      "dimensions_detail": [
+        {
+          "id": "specificity",
+          "name": "STAR完整度与事例具体度",
+          "weight": 0.25,
+          "score": 2
+        },
+        {
+          "id": "personal_contribution",
+          "name": "个人贡献与行为深度",
+          "weight": 0.25,
+          "score": 2
+        },
+        {
+          "id": "competency_relevance",
+          "name": "与目标能力项的相关性",
+          "weight": 0.2,
+          "score": 2
+        },
+        {
+          "id": "result_quality",
+          "name": "结果质量与可量化程度",
+          "weight": 0.15,
+          "score": 1
+        },
+        {
+          "id": "logic_consistency",
+          "name": "逻辑一致性与多事例互证",
+          "weight": 0.15,
+          "score": 1
+        }
+      ],
+      "strengths": "主动探询对方底线、用数据对齐、设计灰度折中，推动手段成熟",
+      "concerns": "协作成效以定性为主，缺少跨团队效率类量化指标",
+      "rationale": "行动细节具体且有个人决策，结果维度缺量化给1分",
+      "heuristic": false
+    },
+    {
+      "competency_id": "learning_agility",
+      "name": "学习能力与知识迁移",
+      "weight": 0.15,
+      "status": "covered",
+      "score": 4.63,
+      "evidence_count": 3,
+      "capped_by_evidence": false,
+      "dimension_scores": {
+        "specificity": 2,
+        "personal_contribution": 2,
+        "competency_relevance": 2,
+        "result_quality": 2,
+        "logic_consistency": 1
+      },
+      "dimensions_detail": [
+        {
+          "id": "specificity",
+          "name": "STAR完整度与事例具体度",
+          "weight": 0.25,
+          "score": 2
+        },
+        {
+          "id": "personal_contribution",
+          "name": "个人贡献与行为深度",
+          "weight": 0.25,
+          "score": 2
+        },
+        {
+          "id": "competency_relevance",
+          "name": "与目标能力项的相关性",
+          "weight": 0.2,
+          "score": 2
+        },
+        {
+          "id": "result_quality",
+          "name": "结果质量与可量化程度",
+          "weight": 0.15,
+          "score": 2
+        },
+        {
+          "id": "logic_consistency",
+          "name": "逻辑一致性与多事例互证",
+          "weight": 0.15,
+          "score": 1
+        }
+      ],
+      "strengths": "学习路径可复用（计划-练手-对照移植-基准验证），且产出团队资产",
+      "concerns": "首次回答空泛，经一次追问后才给出完整事例，信息主动呈现度一般",
+      "rationale": "追问后证据完整且有量化成果，逻辑一致性缺第二事例给1分",
+      "heuristic": false
+    },
+    {
+      "competency_id": "communication",
+      "name": "沟通表达",
+      "weight": 0.15,
+      "status": "covered",
+      "score": 4.0,
+      "evidence_count": 3,
+      "capped_by_evidence": false,
+      "dimension_scores": {
+        "specificity": 2,
+        "personal_contribution": 1,
+        "competency_relevance": 2,
+        "result_quality": 2,
+        "logic_consistency": 1
+      },
+      "dimensions_detail": [
+        {
+          "id": "specificity",
+          "name": "STAR完整度与事例具体度",
+          "weight": 0.25,
+          "score": 2
+        },
+        {
+          "id": "personal_contribution",
+          "name": "个人贡献与行为深度",
+          "weight": 0.25,
+          "score": 1
+        },
+        {
+          "id": "competency_relevance",
+          "name": "与目标能力项的相关性",
+          "weight": 0.2,
+          "score": 2
+        },
+        {
+          "id": "result_quality",
+          "name": "结果质量与可量化程度",
+          "weight": 0.15,
+          "score": 2
+        },
+        {
+          "id": "logic_consistency",
+          "name": "逻辑一致性与多事例互证",
+          "weight": 0.15,
+          "score": 1
+        }
+      ],
+      "strengths": "能把技术语言翻译为业务风险语言，并通过探询顾虑重构方案",
+      "concerns": "个人在沟通中的独特技巧总结偏少，更多是流程化处理",
+      "rationale": "事例完整、结果明确，个人贡献深度给1分",
+      "heuristic": false
+    }
+  ]
+}
